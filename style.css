@@ -1,0 +1,474 @@
+/* ============================================================
+   Тренажёр вёрстки. Тёмная тема с сиреневым акцентом.
+
+   Что тут может показаться сложным (объясняю по ходу):
+   1. :root и var(--имя) — переменные для цветов. Цвет записан один раз
+      вверху, а ниже мы пишем var(--accent). Захочешь другой цвет — меняешь
+      только в одном месте.
+   2. grid с repeat(auto-fill, minmax(...)) — сетка карточек, которая сама
+      решает, сколько колонок влезет в экран.
+   3. ::after — псевдоэлемент, дорисовывает значок (+ или –) без HTML.
+   4. @keyframes — описание анимации (подсветка случайной карточки).
+   5. @media — стили только для узких экранов.
+   ============================================================ */
+
+/* ---------- 1. Цвета и размеры (переменные) ---------- */
+:root {
+  --bg: #07060b;        /* фон страницы */
+  --panel: #110f1a;     /* фон карточек и панелей */
+  --line: #2b2742;      /* тонкие рамки */
+  --text: #ece9f5;      /* основной текст */
+  --muted: #a9a3c0;     /* приглушённый текст */
+  --accent: #c8b3f5;    /* светло-сиреневый акцент */
+  --accent-dark: #8b6cf0; /* насыщенный сиреневый */
+}
+
+/* ---------- 2. Основа страницы ---------- */
+html {
+  scroll-behavior: smooth;   /* плавная прокрутка по ссылкам */
+  scroll-padding-top: 80px;  /* чтобы заголовок не прятался под шапкой */
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  /* Фиолетовое свечение в правом верхнем углу:
+     radial-gradient(форма at положение, цвет, прозрачный до 450px) */
+  background-image: radial-gradient(circle at 85% 0%, rgba(120, 90, 230, 0.3), transparent 450px);
+  background-repeat: no-repeat;
+  color: var(--text);
+  font-family: Rubik, sans-serif;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* Общий контейнер: ограничивает ширину и центрирует содержимое */
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-left: 30px;
+  padding-right: 30px;
+}
+
+/* ---------- 3. Шапка ---------- */
+header {
+  position: sticky;   /* шапка «прилипает» к верху при прокрутке */
+  top: 0;
+  z-index: 10;        /* держим шапку поверх карточек */
+  background: rgba(7, 6, 11, 0.93);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;                  /* логотип слева, ссылки справа */
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+
+.logo {
+  font-family: Unbounded, sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+nav a {
+  margin-left: 24px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+/* ---------- 4. Верхний блок ---------- */
+.hero {
+  padding-top: 80px;
+  padding-bottom: 40px;
+}
+
+.tag {
+  margin: 0 0 20px 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0 0 25px 0;
+  max-width: 800px;
+  font-family: Unbounded, sans-serif;
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1.15;
+  text-transform: uppercase;
+}
+
+h1 em {
+  color: var(--accent);   /* слово «наизусть» сиреневым курсивом */
+}
+
+.intro {
+  max-width: 560px;
+  margin: 0 0 35px 0;
+  color: var(--muted);
+  font-size: 18px;
+}
+
+/* ---------- 5. Кнопки-пилюли ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;   /* если не помещаются в ряд, переносим на новую строку */
+  gap: 12px;
+}
+
+.tool-btn {
+  padding: 14px 26px;
+  font-family: Rubik, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid #3d3860;
+  border-radius: 999px;   /* очень большое скругление делает «пилюлю» */
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tool-btn:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Главная кнопка: белая, как в примере */
+.tool-btn.main {
+  color: #111111;
+  background: white;
+  border-color: white;
+}
+
+.tool-btn.main:hover {
+  color: #111111;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- 6. Полоска прогресса в пилюле ---------- */
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  margin-top: 35px;
+  padding: 14px 28px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+.progress-text {
+  margin: 0;
+  white-space: nowrap;   /* текст не переносится на вторую строку */
+}
+
+.progress-text b {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.bar {
+  flex: 1;               /* полоска занимает всё свободное место */
+  min-width: 120px;
+  height: 8px;
+  background: #26223a;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#bar-fill {
+  width: 0;              /* ширину меняет JavaScript */
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  transition: width 0.4s;
+}
+
+#note {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* ---------- 7. Разделы ---------- */
+.block {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
+/* Заголовок раздела: широкая пилюля, как «HOW WE WORK» в примере */
+.label {
+  margin: 0 0 20px 0;
+  padding: 12px 26px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.lead {
+  max-width: 600px;
+  margin: 0 0 35px 0;
+  color: var(--muted);
+}
+
+/* ---------- 8. Карточки ---------- */
+.cards {
+  display: grid;
+  /* Читается так: «столько колонок, сколько поместится, каждая шириной
+     от 270px до равной доли свободного места» */
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 20px;
+  align-items: start;   /* открытая карточка не растягивает соседей */
+}
+
+.card {
+  padding: 22px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  transition: border-color 0.2s;
+}
+
+.card:hover {
+  border-color: #4d4580;
+}
+
+.card[open] {
+  border-color: var(--accent-dark);   /* открытая карточка с сиреневой рамкой */
+}
+
+.card.known {
+  border-color: var(--accent);        /* выученная карточка */
+}
+
+summary {
+  display: flex;                    /* название слева, значок справа */
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: Unbounded, sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;                 /* убираем стандартный треугольник */
+}
+
+summary::-webkit-details-marker {
+  display: none;                    /* то же самое для Safari */
+}
+
+/* ::after дорисовывает значок после названия. Содержимое задаёт content */
+summary::after {
+  content: "+";
+  color: var(--accent);
+  font-size: 22px;
+}
+
+.card[open] summary::after {
+  content: "–";
+}
+
+.card.known summary::before {
+  content: "✓";
+  margin-right: 10px;
+  color: var(--accent);
+}
+
+/* Знак ">" значит «прямой потомок»: стилизуем только заголовок и абзацы
+   самой карточки, а абзацы внутри блока «Результат» не трогаем */
+.card > h3 {
+  margin: 18px 0 8px 0;
+  font-size: 17px;
+  font-weight: 500;
+}
+
+.card > p {
+  margin: 0 0 12px 0;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.card p b {
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.card pre {
+  margin: 14px 0;
+  padding: 14px;
+  background: #050409;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--accent);
+  font-size: 14px;
+  white-space: pre-wrap;   /* длинные строки переносятся, а не вылезают */
+}
+
+/* Кнопка «Я это знаю» внутри карточки */
+.know-btn {
+  display: block;
+  margin-top: 16px;
+  padding: 10px 20px;
+  font-family: Rubik, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: transparent;
+  border: 1px solid var(--accent-dark);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.know-btn:hover {
+  background: var(--accent-dark);
+  color: white;
+}
+
+.card.known .know-btn {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #111111;
+}
+
+/* Подсветка случайной карточки.
+   @keyframes описывает, как меняется тень от начала (0%) до конца (100%) */
+.card.flash {
+  animation: flash 1.5s;
+}
+
+@keyframes flash {
+  0%   { box-shadow: 0 0 0 0 rgba(200, 179, 245, 0.8); }
+  100% { box-shadow: 0 0 0 20px rgba(200, 179, 245, 0); }
+}
+
+/* ---------- 9. Блок «Результат» ----------
+   Он светлый: так примеры видно такими, какими они будут на обычной странице */
+.result {
+  padding: 14px;
+  background: #f4f2fa;
+  color: #1c1a24;
+  border-radius: 12px;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+}
+.result h1 { margin: 0; font-size: 22px; font-weight: 700; text-align: left; text-transform: none; font-family: Rubik, sans-serif; line-height: 1.3; }
+.result h2 { margin: 0; font-size: 16px; }
+.result p { margin: 0 0 5px 0; }
+.red { color: #b3402f; }
+.box { border: 1px dashed gray; padding: 5px; }
+.result table { border-collapse: collapse; }
+.result td, .result th { border: 1px solid gray; padding: 3px 8px; }
+.result input { width: 120px; }
+
+.demo {
+  padding: 10px;
+  background: #d3b5b5;
+}
+
+.item {
+  padding: 8px;
+  background: #3d6764;
+  color: white;
+  text-align: center;
+}
+
+.btn-demo {
+  padding: 8px 16px;
+  transition: 0.3s;
+}
+
+.btn-demo:hover {
+  background: #3d6764;
+  color: white;
+}
+
+/* ---------- 10. Фокус для клавиатуры ---------- */
+summary:focus-visible,
+button:focus-visible,
+nav a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- 11. Узкие экраны ----------
+   @media (max-width: 800px) значит «если окно уже 800px, применить это» */
+@media (max-width: 800px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  .hero {
+    padding-top: 50px;
+  }
+
+  .stats {
+    border-radius: 24px;   /* на узком экране пилюля превращается в скруглённый блок */
+  }
+}
+
+@media (max-width: 500px) {
+  .wrap {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  .logo {
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+
+  nav a {
+    margin-left: 14px;
+  }
+
+  .label {
+    letter-spacing: 2px;
+  }
+}
+
+/* Если в системе отключена анимация, мы её тоже отключаем */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card.flash {
+    animation: none;
+  }
+}

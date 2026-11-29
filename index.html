@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренажёр вёрстки: теги HTML и свойства CSS</title>
+
+  <!-- Шрифты с Google Fonts: Unbounded (заголовки) и Rubik (текст). Нужен интернет -->
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="wrap header-inner">
+      <b class="logo">Тренажёр вёрстки</b>
+      <nav>
+        <a href="#html">HTML</a>
+        <a href="#css">CSS</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="hero wrap">
+    <p class="tag">HTML и CSS — карточки для повторения</p>
+    <h1>Теги и свойства, которые стоит знать <em>наизусть</em></h1>
+    <p class="intro">Посмотри на название карточки и вспомни, что оно делает. Потом открой карточку и проверь себя.</p>
+
+    <div class="buttons">
+      <button type="button" id="random-btn" class="tool-btn main">Случайная карточка</button>
+      <button type="button" id="open-all" class="tool-btn">Открыть все</button>
+      <button type="button" id="close-all" class="tool-btn">Закрыть все</button>
+      <button type="button" id="reset-btn" class="tool-btn">Сбросить прогресс</button>
+    </div>
+
+    <div class="stats">
+      <p class="progress-text">Выучено <b id="known-count">0</b> из <b id="total-count">0</b></p>
+      <div class="bar"><div id="bar-fill"></div></div>
+      <span id="note"></span>
+    </div>
+
+  </div>
+
+  <section id="html" class="block wrap">
+    <h2 class="label">Теги HTML</h2>
+    <p class="lead">Из чего состоит страница. Прочитай название и вспомни, что делает тег.</p>
+    <div class="cards">
+
+      <details class="card">
+        <summary>&lt;html&gt;</summary>
+        <h3>Корневой элемент</h3>
+        <p>Оборачивает весь HTML-документ. Всё остальное находится внутри него.</p>
+        <pre>&lt;html lang="ru"&gt;
+  ...
+&lt;/html&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result">Страница целиком начинается и заканчивается этим тегом.</div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;head&gt;</summary>
+        <h3>Служебная часть</h3>
+        <p>Хранит информацию о странице: заголовок, кодировку, стили. Не показывается на странице.</p>
+        <pre>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;Моя страница&lt;/title&gt;
+&lt;/head&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result">Ничего не видно: это служебные данные.</div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;title&gt;</summary>
+        <h3>Заголовок вкладки</h3>
+        <p>Задаёт название страницы на вкладке браузера. Лежит внутри head.</p>
+        <pre>&lt;title&gt;Мой первый сайт&lt;/title&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result">Текст «Мой первый сайт» появится на вкладке браузера.</div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;body&gt;</summary>
+        <h3>Тело страницы</h3>
+        <p>Содержит всё, что видит посетитель: текст, картинки, ссылки, кнопки.</p>
+        <pre>&lt;body&gt;
+  &lt;h1&gt;Привет!&lt;/h1&gt;
+&lt;/body&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result">Всё содержимое окна браузера.</div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;h1&gt;</summary>
+        <h3>Заголовок</h3>
+        <p>Главный заголовок страницы. Есть ещё h2–h6: они меньше и менее важны.</p>
+        <pre>&lt;h1&gt;Мой сайт&lt;/h1&gt;
+&lt;h2&gt;Подзаголовок&lt;/h2&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><h1>Мой сайт</h1><h2>Подзаголовок</h2></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;p&gt;</summary>
+        <h3>Абзац</h3>
+        <p>Обычный абзац текста. Каждый p начинается с новой строки.</p>
+        <pre>&lt;p&gt;Первый абзац.&lt;/p&gt;
+&lt;p&gt;Второй абзац.&lt;/p&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><p>Первый абзац.</p><p>Второй абзац.</p></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;br&gt;</summary>
+        <h3>Перенос строки</h3>
+        <p>Переносит текст на новую строку. Закрывающий тег не нужен.</p>
+        <pre>Строка 1&lt;br&gt;Строка 2</pre>
+        <p><b>Результат:</b></p>
+        <div class="result">Строка 1<br>Строка 2</div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;strong&gt;</summary>
+        <h3>Важный текст</h3>
+        <p>Выделяет важную часть текста. Браузер показывает её жирным.</p>
+        <pre>&lt;p&gt;Это &lt;strong&gt;важно&lt;/strong&gt;&lt;/p&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><p>Это <strong>важно</strong></p></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;em&gt;</summary>
+        <h3>Акцент в тексте</h3>
+        <p>Выделяет интонационный акцент. Браузер показывает текст курсивом.</p>
+        <pre>&lt;p&gt;Это &lt;em&gt;очень&lt;/em&gt; просто&lt;/p&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><p>Это <em>очень</em> просто</p></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;span&gt;</summary>
+        <h3>Строчный контейнер</h3>
+        <p>Выделяет часть текста внутри строки, чтобы применить к ней стиль.</p>
+        <pre>&lt;p&gt;Это &lt;span class="red"&gt;важно&lt;/span&gt;.&lt;/p&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><p>Это <span class="red">важно</span>.</p></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;a&gt;</summary>
+        <h3>Ссылка</h3>
+        <p>Создаёт ссылку. Адрес указывается в атрибуте href.</p>
+        <pre>&lt;a href="https://example.com"&gt;Перейти&lt;/a&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><a href="#html">Перейти</a></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;img&gt;</summary>
+        <h3>Картинка</h3>
+        <p>Вставляет изображение. Парный тег не нужен. src — адрес файла, alt — описание.</p>
+        <pre>&lt;img src="cat.jpg" alt="Кот"&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result">Здесь появится картинка cat.jpg, а если файла нет — текст «Кот».</div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;ul&gt;</summary>
+        <h3>Маркированный список</h3>
+        <p>Список, где порядок не важен. Пункты задаются тегами li.</p>
+        <pre>&lt;ul&gt;
+  &lt;li&gt;Хлеб&lt;/li&gt;
+  &lt;li&gt;Молоко&lt;/li&gt;
+&lt;/ul&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><ul><li>Хлеб</li><li>Молоко</li></ul></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;li&gt;</summary>
+        <h3>Пункт списка</h3>
+        <p>Один элемент списка. Работает только внутри ul или ol.</p>
+        <pre>&lt;ol&gt;
+  &lt;li&gt;Первый&lt;/li&gt;
+  &lt;li&gt;Второй&lt;/li&gt;
+&lt;/ol&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><ol><li>Первый</li><li>Второй</li></ol></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;div&gt;</summary>
+        <h3>Блок-контейнер</h3>
+        <p>Универсальный блок: группирует элементы для стилей и вёрстки.</p>
+        <pre>&lt;div class="box"&gt;
+  &lt;p&gt;Текст в блоке&lt;/p&gt;
+&lt;/div&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="box"><p>Текст в блоке</p></div></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;section&gt;</summary>
+        <h3>Раздел страницы</h3>
+        <p>Смысловой блок страницы, у которого обычно есть свой заголовок.</p>
+        <pre>&lt;section&gt;
+  &lt;h2&gt;О проекте&lt;/h2&gt;
+  &lt;p&gt;Описание.&lt;/p&gt;
+&lt;/section&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><section><h2>О проекте</h2><p>Описание.</p></section></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;table&gt;</summary>
+        <h3>Таблица</h3>
+        <p>Строит таблицу. Строки — tr, ячейки — td, заголовки столбцов — th.</p>
+        <pre>&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Тег&lt;/th&gt;&lt;th&gt;Смысл&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;p&lt;/td&gt;&lt;td&gt;абзац&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><table><tr><th>Тег</th><th>Смысл</th></tr><tr><td>p</td><td>абзац</td></tr></table></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;form&gt;</summary>
+        <h3>Форма</h3>
+        <p>Собирает данные от посетителя: внутри лежат поля и кнопки.</p>
+        <pre>&lt;form&gt;
+  &lt;input type="text"&gt;
+  &lt;button&gt;Отправить&lt;/button&gt;
+&lt;/form&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><form><input type="text"> <button type="button">Отправить</button></form></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;input&gt;</summary>
+        <h3>Поле ввода</h3>
+        <p>Поле для ввода данных. Вид задаёт атрибут type: text, email, checkbox и другие.</p>
+        <pre>&lt;input type="text" placeholder="Имя"&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><input type="text" placeholder="Имя"></div>
+      </details>
+
+      <details class="card">
+        <summary>&lt;button&gt;</summary>
+        <h3>Кнопка</h3>
+        <p>Кнопка, на которую можно нажать. Внутри пишется её текст.</p>
+        <pre>&lt;button&gt;Нажми меня&lt;/button&gt;</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><button type="button">Нажми меня</button></div>
+      </details>
+
+    </div>
+  </section>
+
+  <section id="css" class="block wrap">
+    <h2 class="label">Свойства CSS</h2>
+    <p class="lead">Как менять внешний вид: цвет, отступы, рамки и расположение блоков.</p>
+    <div class="cards">
+
+      <details class="card">
+        <summary>color</summary>
+        <h3>Цвет текста</h3>
+        <p>Задаёт цвет шрифта. Значение — имя цвета, HEX или rgb.</p>
+        <pre>.blok {
+  color: #b3402f;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="color: #b3402f;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>font-family</summary>
+        <h3>Шрифт</h3>
+        <p>Выбирает шрифт. Последним указывают запасной, например serif.</p>
+        <pre>.blok {
+  font-family: Georgia, serif;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="font-family: Georgia, serif;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>font-size</summary>
+        <h3>Размер шрифта</h3>
+        <p>Размер текста в px, rem или em.</p>
+        <pre>.blok {
+  font-size: 26px;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="font-size: 26px;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>text-align</summary>
+        <h3>Выравнивание текста</h3>
+        <p>Выравнивает текст внутри блока: left, center или right.</p>
+        <pre>.blok {
+  text-align: center;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="text-align: center;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>background</summary>
+        <h3>Фон</h3>
+        <p>Заливает элемент цветом или картинкой.</p>
+        <pre>.blok {
+  background: #c9d6f2;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="background: #c9d6f2;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>opacity</summary>
+        <h3>Прозрачность</h3>
+        <p>От 0 (невидим) до 1 (полностью виден).</p>
+        <pre>.blok {
+  opacity: 0.4;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="opacity: 0.4;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>margin</summary>
+        <h3>Внешний отступ</h3>
+        <p>Расстояние от элемента до соседей. Значения: сверху, справа, снизу, слева.</p>
+        <pre>.blok {
+  margin: 0 0 0 40px;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="margin: 0 0 0 40px;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>padding</summary>
+        <h3>Внутренний отступ</h3>
+        <p>Расстояние от границы элемента до его содержимого.</p>
+        <pre>.blok {
+  padding: 26px;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="padding: 26px;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>border</summary>
+        <h3>Рамка</h3>
+        <p>Задаёт толщину, стиль и цвет границы.</p>
+        <pre>.blok {
+  border: 2px dashed #2f4271;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="border: 2px dashed #2f4271;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>border-radius</summary>
+        <h3>Скругление углов</h3>
+        <p>Скругляет углы элемента. Чем больше значение, тем круглее.</p>
+        <pre>.blok {
+  border-radius: 18px;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="border-radius: 18px;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>box-shadow</summary>
+        <h3>Тень</h3>
+        <p>Смещение по x и y, размытие и цвет тени.</p>
+        <pre>.blok {
+  box-shadow: 6px 8px 14px rgba(0, 0, 0, 0.25);
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="box-shadow: 6px 8px 14px rgba(0, 0, 0, 0.25);">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>flex</summary>
+        <h3>Flexbox</h3>
+        <p>Выстраивает дочерние элементы в ряд и управляет промежутками между ними.</p>
+        <pre>.blok {
+  display: flex;
+  justify-content: space-between;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="display: flex; justify-content: space-between;"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div></div>
+      </details>
+
+      <details class="card">
+        <summary>grid</summary>
+        <h3>Сетка</h3>
+        <p>Делит контейнер на колонки и строки.</p>
+        <pre>.blok {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;"><div class="item">1</div><div class="item">2</div><div class="item">3</div></div></div>
+      </details>
+
+      <details class="card">
+        <summary>width</summary>
+        <h3>Ширина</h3>
+        <p>Задаёт ширину блока в px, % или vw.</p>
+        <pre>.blok {
+  width: 60%;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><div class="demo" style="width: 60%;">Образец текста</div></div>
+      </details>
+
+      <details class="card">
+        <summary>:hover</summary>
+        <h3>Наведение курсора</h3>
+        <p>Применяет стили, пока курсор находится над элементом. С transition изменение становится плавным.</p>
+        <pre>.btn {
+  transition: 0.3s;
+}
+.btn:hover {
+  transform: translateY(-3px);
+  background: #2f4271;
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result"><button type="button" class="btn-demo">Наведи курсор</button></div>
+      </details>
+
+      <details class="card">
+        <summary>@media</summary>
+        <h3>Медиазапрос</h3>
+        <p>Включает стили только при нужной ширине экрана.</p>
+        <pre>@media (max-width: 600px) {
+  .card {
+    width: 100%;
+  }
+}</pre>
+        <p><b>Результат:</b></p>
+        <div class="result">Сузь окно браузера: на экране уже 600px карточки встанут в один столбец.</div>
+      </details>
+
+    </div>
+  </section>
+
+  <script src="main.js"></script>
+</body>
+</html>
